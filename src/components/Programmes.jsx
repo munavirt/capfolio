@@ -21,12 +21,11 @@ export default function Programmes() {
   const root = useRef(null)
   const wide = useMedia('(min-width: 1000px)')
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
-  const bridge = useMedia('(min-width: 1024px)') && !reduced
 
   useLayoutEffect(() => {
     if (reduced) return undefined
     const ctx = gsap.context(() => {
-      buildProgrammes(root.current, { withPath: wide, simple: !wide })
+      buildProgrammes(root.current, { withPath: wide })
     }, root)
     const t = setTimeout(() => ScrollTrigger.refresh(), 300)
     return () => {
@@ -37,7 +36,7 @@ export default function Programmes() {
 
   return (
     <section className="prog" id="programmes" ref={root} aria-labelledby="prog-title">
-      {bridge && (
+      {!reduced && (
         <svg className="bridgeA" aria-hidden focusable="false">
           <path className="bridgeA__r" fill="none" stroke="#dff0c6" strokeOpacity=".85" strokeWidth="38" strokeLinecap="round" />
           <path className="bridgeA__l" fill="none" stroke="#2e9a3e" strokeWidth="2.4" strokeLinecap="round" />
@@ -63,12 +62,16 @@ export default function Programmes() {
           </Line>
         </h2>
         <p className="prog__desc">{I.description}</p>
+        <p className="prog__avail">
+          <span className="prog__avail-dot" aria-hidden />
+          {I.availability}
+        </p>
       </div>
 
       <div className="prog__row">
         <div className="prog__cards">
           {PROGRAMMES.map((p, i) => (
-            <ProgrammeCard key={p.id} programme={p} index={i} />
+            <ProgrammeCard key={p.id} programme={p} index={i} last={i === PROGRAMMES.length - 1} />
           ))}
         </div>
         {wide && <ProgressionPath />}

@@ -95,6 +95,7 @@ export const LAYOUTS = {
     orbit: ORBIT_STAGE,
     get front() { return LAYOUTS.stage.front },
     get nodes() { return LAYOUTS.stage.nodes },
+    get tail() { return LAYOUTS.stage.tail },
   },
   // mobile: a diagonal cascade, cards near full width so their text stays readable
   tall: {
@@ -111,6 +112,7 @@ export const LAYOUTS = {
     orbit: ORBIT_TALL,
     front: '0,1080 0,1000 600,960 600,1080',
     nodes: [{ x: 520, y: 1010, r: 8 }],
+    tail: [40, 1060],
   },
 }
 

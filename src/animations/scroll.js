@@ -2,6 +2,9 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { addAssembly, addCopyReveal, hidePhiloCopy } from './philosophy.js'
 
+/** ScrollTrigger id of the Hero → Philosophy pin (read by hooks/useSectionNav.js). */
+export const HERO_PIN = 'hero-pin'
+
 /**
  * Desktop: ONE pinned, scrubbed timeline (Hero → Our Philosophy).
  * A  the wordmark lifts and recedes, learners and the lamp move at their own speeds;
@@ -20,6 +23,7 @@ export function buildPinned(root, heroBox) {
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
+      id: HERO_PIN,
       trigger: root,
       start: 'top top',
       end: () => '+=' + Math.round(vh() * 1.9),
@@ -27,6 +31,9 @@ export function buildPinned(root, heroBox) {
       pin: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
+      // this pin can be rebuilt (breakpoint change) after later sections created their
+      // triggers: refresh it first so every start below it includes the pin spacer
+      refreshPriority: 1,
     },
   })
 
@@ -67,25 +74,50 @@ export function buildPinned(root, heroBox) {
   return tl.scrollTrigger
 }
 
-/** Tablet / mobile: no pin. Light hero parallax; the artwork assembles with its own scroll. */
+/**
+ * Tablet / mobile: no pin (natural touch scrolling), but the same story as the desktop pin,
+ * scrubbed by the hero's own exit:
+ * A  copy lifts and fades first; the wordmark recedes; learners drift up at their own depth
+ *    and leave in depth order;
+ * B  the market curve retracts into its first point (top-right of the art) — the
+ *    philosophy orbit then grows from the top-right of its artwork just below;
+ * C  the artwork assembles with its own scroll; D the copy resolves when reached.
+ * Every tween is relative (y / scale / opacity), so it adapts to any width.
+ */
 export function buildFluid(root) {
   const q = (s) => root.querySelectorAll(s)
   const hero = q('.hero')[0]
   hidePhiloCopy(root)
 
-  gsap.to(q('.hero__art'), {
-    y: -30,
-    ease: 'none',
-    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+  const exit = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 },
   })
+  exit
+    .to(q('.hero__top'), { y: -28, autoAlpha: 0, duration: 0.42 }, 0)
+    // the cue stays until it nears the top: fading it at once (as in the pin) would leave a
+    // blank screen-third between the wordmark and the philosophy copy
+    .to(q('.hero__cue'), { y: -14, autoAlpha: 0, duration: 0.25 }, 0.55)
+    .to(q('.hero__art'), { y: -30, scale: 0.94, transformOrigin: '50% 58%', duration: 1, ease: 'power1.inOut' }, 0)
+    .to(q('.wm'), { autoAlpha: 0, duration: 0.4 }, 0.55)
+
   q('.fig').forEach((el) => {
     const d = parseFloat(el.dataset.depth || '1')
-    gsap.to(el, {
-      y: -d * 22,
-      ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-    })
+    exit
+      .to(el, { y: -d * 22, duration: 1, ease: 'power1.inOut' }, 0)
+      .to(el, { autoAlpha: 0, duration: 0.3, ease: 'power1.in' }, 0.32 + d * 0.12)
   })
+
+  // the intro also animates the curve, its head and bars: explicit from-values and
+  // immediateRender:false so scrubbing back to the top restores the finished intro state
+  const trendLine = root.querySelector('.trend__line')
+  if (trendLine) {
+    const len = trendLine.getTotalLength()
+    exit
+      .fromTo(q('.trend__head, .trend__bars'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.08, immediateRender: false }, 0.02)
+      .fromTo(trendLine, { strokeDashoffset: 0 }, { strokeDashoffset: len, duration: 0.34, ease: 'power1.in', immediateRender: false }, 0.04)
+      .fromTo(q('.trend'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.05, immediateRender: false }, 0.36)
+  }
 
   const art = q('.pha')[0]
   const tl = gsap.timeline({
@@ -96,5 +128,5 @@ export function buildFluid(root) {
 
   const copy = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } })
   addCopyReveal(copy, root, 0, 0.6)
-  ScrollTrigger.create({ trigger: q('.philo__copy')[0], start: 'top 85%', once: true, onEnter: () => copy.play() })
+  ScrollTrigger.create({ trigger: q('.philo__copy')[0], start: 'top 85%', onEnter: () => copy.play() })
 }

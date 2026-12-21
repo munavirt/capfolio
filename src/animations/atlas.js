@@ -4,7 +4,8 @@ import gsap from 'gsap'
  * Learning Atlas: scroll-driven subject switching.
  * Desktop: each list item owns a ScrollTrigger (active detection + progress fill);
  * the sticky frame crossfades / clip-reveals to the matching photograph.
- * Mobile: light reveal of each inline item.
+ * Mobile / tablet: each subject carries its own photograph, so subject and image can never
+ * fall out of step; every photograph unmasks upward with the frame's counter-scale.
  */
 export function buildAtlas(root, subjects, { wide, reduced }) {
   const q = (s) => root.querySelectorAll(s)
@@ -16,7 +17,7 @@ export function buildAtlas(root, subjects, { wide, reduced }) {
   gsap
     .timeline({
       defaults: { ease: 'power3.out' },
-      scrollTrigger: { trigger: q('.atl__intro')[0], start: 'top 82%', once: true },
+      scrollTrigger: { trigger: q('.atl__intro')[0], start: 'top 82%' },
     })
     .to(q('.atl__eyebrow'), { autoAlpha: 1, y: 0, duration: 0.7 }, 0)
     .to(q('.atl__title-line .mask__in'), { yPercent: 0, duration: 1.1, stagger: 0.13 }, 0.15)
@@ -26,15 +27,22 @@ export function buildAtlas(root, subjects, { wide, reduced }) {
     // — mobile / tablet: compact items, lightweight reveals, no sticky
     items.forEach((el) => {
       const media = el.querySelector('.atl__inline')
+      const inner = media.querySelector('img, .atl__plate')
       gsap.set(el.querySelector('.atl__row'), { autoAlpha: 0, y: 24 })
-      gsap.set(media, { clipPath: 'inset(0% 0% 100% 0% round 16px)' })
       gsap
         .timeline({
           defaults: { ease: 'power3.out' },
-          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 85%' },
         })
         .to(el.querySelector('.atl__row'), { autoAlpha: 1, y: 0, duration: 0.8 }, 0)
-        .to(media, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.0, ease: 'power3.inOut' }, 0.15)
+      // same direction as the desktop frame: unmasked from the bottom edge upward. It has its
+      // own trigger, so the photograph is on screen when it opens.
+      gsap.set(media, { clipPath: 'inset(100% 0% 0% 0% round 16px)' })
+      gsap.set(inner, { scale: 1.12 })
+      gsap
+        .timeline({ scrollTrigger: { trigger: media, start: 'top 88%' } })
+        .to(media, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.05, ease: 'power3.inOut' }, 0)
+        .to(inner, { scale: 1, duration: 1.45, ease: 'power2.out' }, 0)
       gsap.set(el.querySelector('.atl__bar i'), { scaleX: 0, transformOrigin: '0 50%' })
       gsap.to(el.querySelector('.atl__bar i'), {
         scaleX: 1,
@@ -47,7 +55,7 @@ export function buildAtlas(root, subjects, { wide, reduced }) {
 
   // — desktop: sticky frame
   const photos = [...q('.atl__photo')]
-  const inners = photos.map((p) => p.querySelector('img'))
+  const inners = photos.map((p) => p.querySelector('img, .atl__plate'))
   const capNum = q('.atl__cap-num')[0]
   const capName = q('.atl__cap-name')[0]
   const dur = reduced ? 0 : 1.05
@@ -73,7 +81,7 @@ export function buildAtlas(root, subjects, { wide, reduced }) {
   items.forEach((el) => {
     gsap.from(el.querySelector('.atl__row'), {
       autoAlpha: 0, y: 34, duration: 0.9, ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+      scrollTrigger: { trigger: el, start: 'top 90%' },
     })
   })
 

@@ -29,7 +29,7 @@ export default function Hero({ layout }) {
       <div className="hero__top">
         <div className="hero__eyebrow">
           <span className="rule rule--l" />
-          <span className="hero__eyebrow-text">FinSchool &amp; Trading Academy</span>
+          <span className="hero__eyebrow-text">Trading Academy</span>
           <span className="rule rule--r" />
         </div>
         <h1 className="hero__headline">
@@ -77,7 +77,7 @@ export default function Hero({ layout }) {
         </svg>
       </div>
 
-      <a className="hero__cue" href="#philosophy" data-cue>
+      <a className="hero__cue" href="#programmes" data-cue>
         <span className="hero__cue-ring"><ArrowDown size={16} strokeWidth={1.4} /></span>
         <span className="hero__cue-text">Explore Programmes</span>
       </a>

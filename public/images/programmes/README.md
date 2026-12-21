@@ -1,23 +1,14 @@
 # Programme photographs
 
-The three `.jpg` files here are NEUTRAL PLACEHOLDERS (soft tonal gradients, no people).
-Replace them with real photographs by overwriting the same filenames
-(16:9, ~1600x900, JPEG/WebP under ~200 KB, no text/logos/watermarks).
-Ideally use real CapFolio photos; if you use AI-generated images, do not present the
-people shown as actual CapFolio students or staff.
+AI-generated ILLUSTRATIVE photographs (Canva image generator). The people shown are not
+real CapFolio students, mentors or staff — never caption or present them as such.
+Replace with authentic CapFolio photography when available.
 
-## Prompts for AI-generated photographs
+Each image ships as AVIF + JPEG at 800w and 1280w (16:9), wired up in `src/data/programmes.js`:
 
-Shared style: professional commercial photograph, natural daylight, shallow depth of field,
-neutral colours with subtle green accents, realistic skin and fabric, 16:9 landscape,
-no text, no logos, no watermark, not an illustration, not 3D.
+- `beginner-programme-learning-{800,1280}.{avif,jpg}` — learner writing notes beside a laptop in a bright classroom
+- `market-learners-mentor-chart-{800,1280}.{avif,jpg}` — mentor pointing to a candlestick chart while a learner takes notes
+- `live-trading-hub-group-session-{800,1280}.{avif,jpg}` — mentor and small group in discussion, market chart on the wall screen
 
-1. `beginner-programme-learning.jpg` — A young Indian adult in a modern classroom writing notes
-   in a notebook while studying at a laptop, other students softly blurred behind, large
-   windows with daylight, authentic educational environment.
-2. `market-learners-mentor-chart.jpg` — A mentor explaining an Indian stock-market candlestick
-   chart to a seated student at a computer monitor; realistic chart on screen with no readable
-   brand names; modern training room, natural light.
-3. `live-trading-hub-group-session.jpg` — A small group of young Indian learners with a mentor in
-   a live trading education session, discussing a financial market screen; professional
-   learning space with plants and glass partitions, natural light.
+To replace: export 16:9 photos at the same names and sizes (macOS:
+`sips --resampleWidth 1280 -s format avif in.jpg --out name-1280.avif`). Update `alt` in the data file.

@@ -15,7 +15,7 @@ function Items({ benefits }) {
 /**
  * One continuous typographic strip of the six benefits.
  * moving: a seamless GSAP loop (the second copy is aria-hidden, so the list is read once);
- * otherwise a calm, static wrapping list (mobile and reduced motion).
+ * otherwise a calm, static list (reduced motion).
  */
 export default function BenefitMarquee({ benefits, moving }) {
   const root = useRef(null)

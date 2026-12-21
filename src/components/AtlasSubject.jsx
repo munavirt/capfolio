@@ -1,5 +1,7 @@
+import AtlasMedia from './AtlasMedia.jsx'
+
 export default function AtlasSubject({ subject, index, inline, active }) {
-  const { number, title, description, image, alt } = subject
+  const { number, title, description } = subject
   return (
     <li className={`atl__item ${active ? 'is-active' : ''}`} data-index={index}>
       <span className="atl__bar" aria-hidden>
@@ -19,7 +21,7 @@ export default function AtlasSubject({ subject, index, inline, active }) {
       </div>
       {inline && (
         <div className="atl__inline">
-          <img src={image} alt={alt} width="1600" height="1200" loading="lazy" decoding="async" />
+          <AtlasMedia subject={subject} sizes="(min-width: 640px) 86vw, 100vw" />
         </div>
       )}
     </li>

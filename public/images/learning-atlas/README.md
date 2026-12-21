@@ -1,22 +1,25 @@
-# Learning Atlas photographs
+# What You'll Learn — subject visuals
 
-These five `.jpg` files are NEUTRAL PLACEHOLDERS (soft tonal gradients, no people).
-Overwrite them with real photographs using the same filenames — no code changes needed.
-Recommended: 4:3 landscape, ~1600x1200, JPEG/WebP under ~250 KB, no text/logos/watermarks.
-The desktop frame crops to a taller portrait ratio, so keep the subject near the centre.
-If you use AI-generated images, do not present the people as real CapFolio students or staff.
+Photographs here are AI-generated ILLUSTRATIVE images (Canva image generator), not photos of
+real CapFolio students, staff or sessions. AVIF + JPEG, wired up in `src/data/atlas.js`.
 
-Shared style: premium commercial photograph, natural daylight, shallow depth of field,
-neutral palette with subtle green accents, realistic people and screens, no text, no logos,
-not an illustration, not 3D.
+Present:
+- `personal-finance-planning-{800,1200}.{avif,jpg}` (1:1 crop — laptop brand mark cropped out)
+- `indian-stock-market-analyst-{900,1600}.{avif,jpg}` (4:3)
 
-1. `personal-finance-planning.jpg` — A young Indian adult planning personal finances at a clean
-   desk with a laptop, notebook and calculator; natural daylight, authentic lifestyle.
-2. `indian-stock-market-analyst.jpg` — An Indian financial market analyst studying stock market
-   information on a computer monitor in a professional office.
-3. `equity-derivatives-educator.jpg` — Close-up of a financial educator explaining market analysis
-   and derivatives-related charts to a learner at a large monitor.
-4. `global-forex-analyst.jpg` — A professional analyst reviewing international currency market
-   information across several screens in a modern workspace.
-5. `risk-management-mentor.jpg` — A mentor and student reviewing a trading plan and position sizing
-   at a workstation, discussing responsible decisions.
+PENDING — these three subjects currently show an on-brand illustrative line-art plate
+(`src/components/AtlasPlate.jsx`) because image-generation credits ran out:
+- Equity & Derivatives, Global Forex, Risk Management
+
+To add a photo: save `<name>-900.{avif,jpg}` and `<name>-1600.{avif,jpg}` (4:3, subject centred —
+the desktop frame crops to portrait) and in `src/data/atlas.js` set
+`image: photo('<name>', 1600, 1200)` for that subject and update its `alt`.
+
+Prompts (shared style: photorealistic premium editorial photograph, natural daylight, shallow
+depth of field, neutral palette with subtle green accents, no text, no logos, no watermark):
+1. `equity-derivatives-educator` — an Indian financial educator at a large display explaining a
+   market chart to three adult learners seated in the foreground, slightly out of focus.
+2. `global-forex-analyst` — a young professional seen over the shoulder studying currency-market
+   line charts across two monitors in a calm, modern workspace.
+3. `risk-management-mentor` — a mentor and a young adult learner side by side reviewing a printed
+   trading plan, the mentor pointing at a line on the page.

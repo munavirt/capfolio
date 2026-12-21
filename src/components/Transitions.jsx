@@ -13,15 +13,18 @@ gsap.registerPlugin(ScrollTrigger)
  */
 export default function Transitions() {
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
+  // same breakpoint as the Hero → Philosophy pin (Experience.jsx)
   const desktop = useMedia('(min-width: 1024px)')
-  const medium = useMedia('(min-width: 900px)')
+  // same breakpoint as the three-column progression path it continues (Programmes.jsx);
+  // below it, the vertical progression steps carry the hand-off instead
+  const path = useMedia('(min-width: 1000px)')
 
   useLayoutEffect(() => {
     if (reduced) return undefined
     const cleanups = []
     const ctx = gsap.context(() => {
-      if (desktop) cleanups.push(buildTransitionA())
-      if (medium) cleanups.push(buildTransitionB())
+      cleanups.push(buildTransitionA({ pinned: desktop }))
+      if (path) cleanups.push(buildTransitionB())
     })
     const t = setTimeout(() => ScrollTrigger.refresh(), 600)
     return () => {
@@ -29,15 +32,15 @@ export default function Transitions() {
       cleanups.forEach((c) => c())
       ctx.revert()
     }
-  }, [reduced, desktop, medium])
+  }, [reduced, desktop, path])
 
   return null
 }
 
 export function BridgeB() {
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
-  const medium = useMedia('(min-width: 900px)')
-  if (reduced || !medium) return null
+  const path = useMedia('(min-width: 1000px)')
+  if (reduced || !path) return null
   return (
     <svg className="bridgeB" aria-hidden focusable="false">
       <path className="bridgeB__r" fill="none" stroke="#dff0c6" strokeOpacity=".85" strokeWidth="16" strokeLinecap="round" />

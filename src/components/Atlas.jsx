@@ -27,7 +27,7 @@ export default function Atlas() {
   }, [wide, reduced])
 
   return (
-    <section className="atl" id="atlas" ref={root} aria-labelledby="atl-title">
+    <section className="atl" id="curriculum" ref={root} aria-labelledby="atl-title">
       <div className="atl__intro">
         <div className="atl__intro-main">
           <p className="atl__eyebrow">

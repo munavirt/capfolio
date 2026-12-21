@@ -32,7 +32,14 @@ export default function PhilosophyArtwork({ layout: name }) {
   }
 
   return (
-    <div className="pha" data-layout={name} ref={root} style={{ '--vw': vw, '--vh': vh }}>
+    <div
+      className="pha"
+      data-layout={name}
+      data-view={layout.view.join(',')}
+      data-tail={layout.tail.join(',')}
+      ref={root}
+      style={{ '--vw': vw, '--vh': vh }}
+    >
       <div
         className="pha__stage"
         style={{ width: layout.W, height: layout.H, transform: `scale(var(--k, 1)) translate(${-vx}px, ${-vy}px)` }}
