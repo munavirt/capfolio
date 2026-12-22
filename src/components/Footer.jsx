@@ -34,7 +34,7 @@ export default function Footer() {
           <div className="ft__legal">
             <div className="ft__credits">
               <p>© {YEAR} CapFolio. All rights reserved.</p>
-              <p>Designed &amp; Developed by <span className="ft__maker">PromoCraft</span></p>
+              <p>Designed &amp; Developed by <span className="ft__maker"><a href="https://www.promocraft.in/">PromoCraft </a></span></p>
             </div>
             <a className="ft__top" href="#top">
               Back to top <ArrowUp size={15} strokeWidth={1.8} aria-hidden />
